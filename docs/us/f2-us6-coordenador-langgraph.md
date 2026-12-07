@@ -3,7 +3,7 @@
 | Campo         | Valor                                      |
 |---------------|--------------------------------------------|
 | Feature       | [f2-relatorios-setoriais-agentes](../features/f2-relatorios-setoriais-agentes.md) |
-| Status        | Pronta para desenvolvimento |
+| Status        | Concluída |
 | Pendências    | 0 abertas (0 bloqueantes)                   |
 | Atualizado em | 2026-12-07                                 |
 | Responsável   | -                                          |
@@ -26,12 +26,12 @@ Implementar `executar_fluxo(tema, orcamento, callbacks)` como um grafo LangGraph
 ---
 
 ## Critérios de aceite
-- [ ] CA1: dado um tema e modelos falsos, `executar_fluxo` percorre `coordenador → (pesquisador ∥ contexto) → analisador` e devolve `ResultadoFluxo(relatorio, fontes, passos, tokens, buscas)`.
-- [ ] CA2: o coordenador devolve um plano estruturado (setores a consultar, consultas do RAG, termos da busca de notícias) validado por Pydantic; plano inválido → 1 nova tentativa e então falha da execução.
-- [ ] CA3: pesquisador e contexto executam em paralelo e seus resultados são mesclados no estado sem sobrescrita.
-- [ ] CA4: falha do pesquisador **ou** do contexto não impede o relatório: a seção correspondente informa "indisponível"; falha do coordenador ou do analisador falha a execução.
-- [ ] CA5: estouro de `LIMITE_PASSOS_GRAFO` (recursion limit) ou de qualquer teto do `Orcamento` termina com `LimiteExcedido`, sem chamadas adicionais.
-- [ ] CA6: o grafo é um DAG sem ciclos no MVP (sem laço de revisão).
+- [x] CA1: dado um tema e modelos falsos, `executar_fluxo` percorre `coordenador → (pesquisador ∥ contexto) → analisador` e devolve `ResultadoFluxo(relatorio, fontes, passos, tokens, buscas)`.
+- [x] CA2: o coordenador devolve um plano estruturado (setores a consultar, consultas do RAG, termos da busca de notícias) validado por Pydantic; plano inválido → 1 nova tentativa e então falha da execução.
+- [x] CA3: pesquisador e contexto executam em paralelo e seus resultados são mesclados no estado sem sobrescrita.
+- [x] CA4: falha do pesquisador **ou** do contexto não impede o relatório: a seção correspondente informa "indisponível"; falha do coordenador ou do analisador falha a execução.
+- [x] CA5: estouro de `LIMITE_PASSOS_GRAFO` (recursion limit) ou de qualquer teto do `Orcamento` termina com `LimiteExcedido`, sem chamadas adicionais.
+- [x] CA6: o grafo é um DAG sem ciclos no MVP (sem laço de revisão).
 
 ## Escopo
 - Dependência: `langgraph`.
