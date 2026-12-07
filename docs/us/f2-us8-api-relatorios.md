@@ -3,7 +3,7 @@
 | Campo         | Valor                                      |
 |---------------|--------------------------------------------|
 | Feature       | [f2-relatorios-setoriais-agentes](../features/f2-relatorios-setoriais-agentes.md) |
-| Status        | Pronta para desenvolvimento |
+| Status        | Concluída |
 | Pendências    | 3 abertas (0 bloqueantes)                   |
 | Atualizado em | 2026-12-07                                 |
 | Responsável   | -                                          |
@@ -15,6 +15,7 @@
 **Refinamento delegado:** desenho preenchido pelo agente com as recomendações de MVP, a pedido do usuário (2026-12-07), sem grill-me técnico completo. Aprovada pelo usuário em 2026-12-07 (`Pronta para desenvolvimento`).
 
 ## Pendências
+- [x] Implementada em 2026-12-07; `tokens_entrada`/`tokens_saida` simplificados para `tokens` (total), pois o orçamento não separa. Teste manual ponta a ponta com API real/Langfuse ainda não executado (requer `ANTHROPIC_API_KEY`).
 - [ ] Autenticação e autorização por recurso dispensadas por decisão do usuário (exceção ao `AGENTS.md`, seção 1): **impede uso fora de dev (não bloqueia o desenvolvimento)**; dívida técnica até existir `identidade-acesso` — dono: usuário.
 - [ ] Definir retenção dos relatórios e execuções — dono: usuário/Compliance.
 - [ ] Validar com Compliance/DPO o envio de conteúdo ao provedor de LLM antes de dados reais — dono: usuário/Compliance.
@@ -52,7 +53,7 @@ Expor `POST /relatorios` e `GET /relatorios/{id}` com `Idempotency-Key`, execuç
 ## Desenho técnico
 - **Componentes afetados:** novo `banking.relatorios` usando `banking.ia` e `banking.db`.
 - **Modelo de dados:**
-  - `execucao`: `id` (UUID4, PK), `chave_idempotencia` (`UNIQUE`), `tema`, `estado` (`CHECK`), `motivo_falha`, `tokens_entrada`, `tokens_saida`, `buscas_web` (inteiros), `trace_id`, `request_id`, `criado_em`, `concluido_em` (UTC).
+  - `execucao`: `id` (UUID4, PK), `chave_idempotencia` (`UNIQUE`), `tema`, `estado` (`CHECK`), `motivo_falha`, `tokens` (total; o `Orcamento` da US 2 só acumula o total), `buscas_web` (inteiros), `trace_id`, `request_id`, `criado_em`, `concluido_em` (UTC).
   - `relatorio`: `id` (UUID4), `execucao_id` (FK `UNIQUE`), `conteudo_markdown`, `fontes_json`, `status` (`CHECK = 'rascunho'`), `criado_em`.
   - Nenhum valor monetário; a moeda dos números está no texto formatado do relatório.
 - **Contratos:** `POST /relatorios` (`Idempotency-Key`: 1–64 caracteres `[A-Za-z0-9_-]`) e `GET /relatorios/{id}`; erros em JSON `{"erro": "<codigo>", "mensagem": "..."}` (`validacao`, `conflito_idempotencia`, `nao_encontrado`, `limite_concorrencia`). Sem versionamento no caminho no MVP.

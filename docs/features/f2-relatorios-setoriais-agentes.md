@@ -77,7 +77,7 @@ Dado um tema, o pipeline gera, em menos de 2 minutos e dentro do teto de custo, 
 | 5 | [f2-us5-agente-pesquisador-noticias](../us/f2-us5-agente-pesquisador-noticias.md) | Agente pesquisador com web search, citações e defesa contra *prompt injection*. | Pronta para desenvolvimento |
 | 6 | [f2-us6-coordenador-langgraph](../us/f2-us6-coordenador-langgraph.md) | Grafo LangGraph com coordenador e os três agentes, estado tipado e limites. | Pronta para desenvolvimento |
 | 7 | [f2-us7-instrumentar-langfuse](../us/f2-us7-instrumentar-langfuse.md) | Langfuse self-hosted (Compose) e instrumentação do grafo, com flag de captura de conteúdo. | Pronta para desenvolvimento |
-| 8 | [f2-us8-api-relatorios](../us/f2-us8-api-relatorios.md) | `POST/GET /relatorios`, idempotência, execução em segundo plano, feature flag e auditoria. | Pronta para desenvolvimento |
+| 8 | [f2-us8-api-relatorios](../us/f2-us8-api-relatorios.md) | `POST/GET /relatorios`, idempotência, execução em segundo plano, feature flag e auditoria. | Concluída |
 
 ## Decisões registradas
 - **Usuário e escopo:** analista interno, tema livre sem entidade — menor fatia segura (sem LGPD de cliente).
