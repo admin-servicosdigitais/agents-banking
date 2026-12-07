@@ -3,8 +3,8 @@
 | Campo         | Valor                                      |
 |---------------|--------------------------------------------|
 | Feature       | [f2-relatorios-setoriais-agentes](../features/f2-relatorios-setoriais-agentes.md) |
-| Status        | Pronta para desenvolvimento |
-| Pendências    | 1 abertas (0 bloqueantes)                   |
+| Status        | Concluída |
+| Pendências    | 0 abertas (0 bloqueantes)                   |
 | Atualizado em | 2026-12-07                                 |
 | Responsável   | -                                          |
 
@@ -15,7 +15,8 @@
 **Refinamento delegado:** desenho preenchido pelo agente com as recomendações de MVP, a pedido do usuário (2026-12-07), sem grill-me técnico completo. Aprovada pelo usuário em 2026-12-07 (`Pronta para desenvolvimento`).
 
 ## Pendências
-- [ ] Confirmar os IDs de modelo e o tipo da tool de web search na documentação vigente da Anthropic ao implementar — dono: time.
+- [x] Confirmar os IDs de modelo e o tipo da tool de web search na documentação vigente da Anthropic ao implementar — dono: time. **Decisão:** IDs `claude-sonnet-5-5`/`claude-haiku-5-5` confirmados no ambiente de desenvolvimento; a tool de web search fica para a US 5.
+- Nota de implementação: tokens só são conhecidos após a resposta; o estouro é detectado pelo callback na **chamada seguinte** (CA3). `llm_max_retries` limitado a ≤ 2.
 
 ## História
 Como time de desenvolvimento, quero um cliente da API da Anthropic com retries e tetos, para que os agentes chamem o LLM com custo controlado.
@@ -26,11 +27,11 @@ Configurar os modelos do coordenador e dos agentes (`langchain-anthropic`), com 
 ---
 
 ## Critérios de aceite
-- [ ] CA1: dado `ANTHROPIC_API_KEY` ausente, a aplicação **sobe** (feature desligada) mas qualquer fábrica de LLM falha com erro claro; a chave nunca aparece em log, `repr` ou erro.
-- [ ] CA2: `build_llm(papel)` devolve o modelo configurado para `coordenador` (padrão `claude-sonnet-5-5`) ou `agente` (padrão `claude-haiku-5-5`), com timeout e no máximo 2 retries.
-- [ ] CA3: dado um `Orcamento` com teto de tokens, quando o consumo acumulado o ultrapassa, então a próxima chamada levanta `LimiteExcedido("tokens")`; idem para buscas web e passos.
-- [ ] CA4: o consumo de tokens (entrada e saída) de cada resposta é somado ao orçamento da execução.
-- [ ] CA5: valores de configuração inválidos (teto ≤ 0, modelo vazio) impedem a subida.
+- [x] CA1: dado `ANTHROPIC_API_KEY` ausente, a aplicação **sobe** (feature desligada) mas qualquer fábrica de LLM falha com erro claro; a chave nunca aparece em log, `repr` ou erro.
+- [x] CA2: `build_llm(papel)` devolve o modelo configurado para `coordenador` (padrão `claude-sonnet-5-5`) ou `agente` (padrão `claude-haiku-5-5`), com timeout e no máximo 2 retries.
+- [x] CA3: dado um `Orcamento` com teto de tokens, quando o consumo acumulado o ultrapassa, então a próxima chamada levanta `LimiteExcedido("tokens")`; idem para buscas web e passos.
+- [x] CA4: o consumo de tokens (entrada e saída) de cada resposta é somado ao orçamento da execução.
+- [x] CA5: valores de configuração inválidos (teto ≤ 0, modelo vazio) impedem a subida.
 
 ## Escopo
 - Dependências: `langchain-anthropic` (traz o SDK `anthropic`).
