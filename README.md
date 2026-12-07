@@ -23,7 +23,20 @@ Documentação interativa em http://localhost:8000/docs (ou `http://<ip-do-servi
 | `APP_PORT` | porta | `8000` |
 | `LOG_LEVEL` | `DEBUG`, `INFO`, `WARNING`, `ERROR` | `INFO` |
 
+| `RELATORIOS_HABILITADO` | `true`/`false` — liga a API de relatórios (f2-us8) | `false` |
+| `RELATORIOS_MAX_CONCORRENTES` | execuções simultâneas (acima → `429`) | `2` |
+
 Valor inválido impede a aplicação de subir.
+
+## API de relatórios (f2-us8)
+Desligada por padrão (`RELATORIOS_HABILITADO=false` → rotas `404`). **Sem autenticação: use só em dev.**
+Requer `ANTHROPIC_API_KEY` e `alembic upgrade head`.
+```bash
+curl -i -X POST localhost:8000/relatorios -H 'Idempotency-Key: abc-1' \
+  -H 'Content-Type: application/json' -d '{"tema": "risco no agronegócio"}'   # 202 + Location
+curl localhost:8000/relatorios/<execucao_id>   # em_andamento | concluido | falhou
+```
+Execuções que estavam em andamento ao reiniciar viram `falhou` (`interrompida`).
 
 ## Verificar (lint, tipos e testes)
 ```bash

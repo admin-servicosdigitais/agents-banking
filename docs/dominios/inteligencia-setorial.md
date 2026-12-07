@@ -28,7 +28,7 @@ Apoiar o analista interno de risco/crédito com **relatórios de panorama setori
 
 ## Entidades e agregados
 - **Relatório** (raiz): `id`, `tema`, `conteudo_markdown`, `fontes[]`, `status` = `rascunho`, `execucao_id`, `criado_em`.
-- **Execução** (raiz): `id`, `tema`, `chave_idempotencia`, `estado` = `em_andamento | concluido | falhou`, `motivo_falha`, `tokens_entrada`, `tokens_saida`, `buscas_web`, `trace_id` (Langfuse), `request_id`, `criado_em`, `concluido_em`.
+- **Execução** (raiz): `id`, `tema`, `chave_idempotencia`, `estado` = `em_andamento | concluido | falhou`, `motivo_falha`, `tokens` (total entrada+saída), `buscas_web`, `trace_id` (Langfuse), `request_id`, `criado_em`, `concluido_em`.
 - **Métrica setorial** (somente leitura para os agentes): `setor`, `periodo` (AAAA-MM), `qtd_clientes`, `exposicao_total_centavos` (inteiro), `inadimplencia_bps` (inteiro, pontos-base). Dados **sintéticos** no MVP.
 - Invariantes: um relatório nasce `rascunho`; uma execução concluída tem exatamente um relatório; mesma chave de idempotência não gera segunda execução.
 
@@ -42,7 +42,7 @@ Apoiar o analista interno de risco/crédito com **relatórios de panorama setori
 - Observabilidade nunca derruba a execução: Langfuse indisponível → o fluxo segue sem trace.
 
 ## Contratos (entrada e saída)
-- Expõe (f2-us8): `POST /relatorios` (tema + `Idempotency-Key`) → `202` com `execucao_id`; `GET /relatorios/{id}` → status e relatório.
+- Expõe (f2-us8): `POST /relatorios` (tema + `Idempotency-Key`) → `202` com `execucao_id`; `GET /relatorios/{id}` → status e relatório. Erros: `{"erro","mensagem"}` (`validacao` 422, `conflito_idempotencia` 409, `nao_encontrado` 404, `limite_concorrencia` 429). Flag `RELATORIOS_HABILITADO` (padrão `false`).
 - Consome: API da Anthropic (LLM e web search); Langfuse self-hosted (traces). Nenhum domínio interno no MVP (métricas e corpus são próprios, sintéticos).
 
 ## Dados sensíveis e LGPD
