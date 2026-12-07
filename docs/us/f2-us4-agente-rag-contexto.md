@@ -3,7 +3,7 @@
 | Campo         | Valor                                      |
 |---------------|--------------------------------------------|
 | Feature       | [f2-relatorios-setoriais-agentes](../features/f2-relatorios-setoriais-agentes.md) |
-| Status        | Pronta para desenvolvimento |
+| Status        | Concluída |
 | Pendências    | 1 abertas (0 bloqueantes)                   |
 | Atualizado em | 2026-12-07                                 |
 | Responsável   | -                                          |
@@ -26,12 +26,12 @@ Criar o corpus sintético/público versionado, um índice BM25 (SQLite FTS5 em m
 ---
 
 ## Critérios de aceite
-- [ ] CA1: o corpus (`src/banking/ia/corpus/*.md`, ≥ 4 documentos sintéticos/públicos) é carregado e dividido em trechos por seção (≤ ~800 caracteres) na subida do índice.
-- [ ] CA2: `recuperar("concentração de crédito no agro", k=4)` devolve até 4 trechos ordenados por relevância BM25, cada um com `documento`, `secao` e `texto`.
-- [ ] CA3: consulta com sintaxe especial do FTS5 (`" * AND NEAR ( )`) não gera erro nem executa operadores (é tratada como termos); consulta vazia → lista vazia.
-- [ ] CA4: busca insensível a acentos e caixa.
-- [ ] CA5: o agente gera de 1 a 3 consultas a partir do tema, recupera, deduplica e devolve no máximo 8 trechos com ids de fonte `D1…`.
-- [ ] CA6: nenhum documento do corpus contém dado pessoal (revisão manual registrada no PR).
+- [x] CA1: o corpus (`src/banking/ia/corpus/*.md`, ≥ 4 documentos sintéticos/públicos) é carregado e dividido em trechos por seção (≤ ~800 caracteres) na subida do índice.
+- [x] CA2: `recuperar("concentração de crédito no agro", k=4)` devolve até 4 trechos ordenados por relevância BM25, cada um com `documento`, `secao` e `texto`.
+- [x] CA3: consulta com sintaxe especial do FTS5 (`" * AND NEAR ( )`) não gera erro nem executa operadores (é tratada como termos); consulta vazia → lista vazia.
+- [x] CA4: busca insensível a acentos e caixa.
+- [x] CA5: o agente gera de 1 a 3 consultas a partir do tema, recupera, deduplica e devolve no máximo 8 trechos com ids de fonte `D1…`.
+- [x] CA6: nenhum documento do corpus contém dado pessoal (revisão manual registrada em "Registro de revisão do corpus").
 
 ## Escopo
 - `src/banking/ia/rag/indice.py` (`Indice`, `Trecho`, `recuperar`), `src/banking/ia/rag/corpus_loader.py`.
@@ -64,3 +64,11 @@ Criar o corpus sintético/público versionado, um índice BM25 (SQLite FTS5 em m
 ## Decisões registradas
 - **BM25 via FTS5 em memória** — zero dependência nova; corpus pequeno; reversível pela interface `recuperar`.
 - **Corpus sintético/público versionado** — decisão do usuário (2026-12-07).
+
+## Registro de revisão do corpus (CA6)
+- 2026-12-07 — os 4 documentos de `src/banking/ia/corpus/` foram escritos como sintéticos/públicos e revisados manualmente: sem nomes, CPF/CNPJ, e-mails, telefones ou dados de clientes. Teste automatizado (`test_ca6_corpus_sem_dado_pessoal`) varre esses padrões como apoio.
+
+## Notas de implementação
+- Consulta: tokens `\w+` entre aspas unidos por `OR` (recall maior que AND implícito, ranking por BM25).
+- Seções `#`/`##` viram trechos; seção > 800 caracteres é fatiada por parágrafo.
+- O agente `buscar_contexto(llm, indice, tema)` devolve `list[Insumo]` (ids `D1…`), pronto para `gerar_relatorio`; se o modelo não devolver consultas, usa o próprio tema.
