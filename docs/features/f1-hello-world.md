@@ -46,7 +46,7 @@ O repositório só tem documentação. Antes de construir funcionalidades bancá
 
 | # | US | Objetivo | Status |
 |---|----|----------|--------|
-| 1 | [f1-us1-criar-esqueleto-fastapi](../us/f1-us1-criar-esqueleto-fastapi.md) | Criar a estrutura do projeto FastAPI: pastas, dependências, lint e configuração de testes. | Rascunho |
+| 1 | [f1-us1-criar-esqueleto-fastapi](../us/f1-us1-criar-esqueleto-fastapi.md) | Criar a estrutura do projeto FastAPI: pastas, dependências, lint e configuração de testes. | Refinada |
 | 2 | [f1-us2-expor-endpoint-hello](../us/f1-us2-expor-endpoint-hello.md) | Expor `GET /hello` com teste automatizado e log estruturado com correlação. | Rascunho |
 
 ## Decisões registradas
