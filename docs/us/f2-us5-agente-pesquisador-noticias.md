@@ -3,7 +3,7 @@
 | Campo         | Valor                                      |
 |---------------|--------------------------------------------|
 | Feature       | [f2-relatorios-setoriais-agentes](../features/f2-relatorios-setoriais-agentes.md) |
-| Status        | Refinada                                   |
+| Status        | Pronta para desenvolvimento |
 | Pendências    | 1 abertas (0 bloqueantes)                   |
 | Atualizado em | 2026-12-07                                 |
 | Responsável   | -                                          |
@@ -12,7 +12,7 @@
 
 **Domínio:** [inteligencia-setorial](../dominios/inteligencia-setorial.md)
 
-**Refinamento delegado:** desenho preenchido pelo agente com as recomendações de MVP, a pedido do usuário (2026-12-07), sem grill-me técnico completo. Revisar antes de mover para `Pronta para desenvolvimento`.
+**Refinamento delegado:** desenho preenchido pelo agente com as recomendações de MVP, a pedido do usuário (2026-12-07), sem grill-me técnico completo. Aprovada pelo usuário em 2026-12-07 (`Pronta para desenvolvimento`).
 
 ## Pendências
 - [ ] Definir lista de domínios permitidos/bloqueados de notícia (hoje sem restrição) — dono: usuário.
