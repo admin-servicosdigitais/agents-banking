@@ -3,7 +3,7 @@
 | Campo         | Valor                                           |
 |---------------|-------------------------------------------------|
 | Feature       | [f1-hello-world](../features/f1-hello-world.md) |
-| Status        | Refinada                                        |
+| Status        | Concluída                                       |
 | Pendências    | 1 aberta (0 bloqueantes)                        |
 | Atualizado em | 2026-12-07                                      |
 | Responsável   | -                                               |
@@ -22,12 +22,12 @@ Criar a estrutura do projeto Python + FastAPI (pastas, dependências, lint, tipo
 ---
 
 ## Critérios de aceite
-- [ ] CA1: `uv sync` instala todas as dependências sem erro.
-- [ ] CA2: `uv run uvicorn banking.main:app` sobe a aplicação e `/docs` abre.
-- [ ] CA3: `uv run ruff check .`, `uv run mypy src` e `uv run pytest` passam.
-- [ ] CA4: sem variáveis definidas, valem `APP_ENV=local` e `LOG_LEVEL=INFO`.
-- [ ] CA5: `APP_ENV` ou `LOG_LEVEL` com valor inválido impede a aplicação de subir, com erro claro.
-- [ ] CA6: `.env` real não é versionado e `.env.example` não contém segredos.
+- [x] CA1: `uv sync` instala todas as dependências sem erro.
+- [x] CA2: `uv run uvicorn banking.main:app` sobe a aplicação e `/docs` abre.
+- [x] CA3: `uv run ruff check .`, `uv run mypy src` e `uv run pytest` passam.
+- [x] CA4: sem variáveis definidas, valem `APP_ENV=local` e `LOG_LEVEL=INFO`.
+- [x] CA5: `APP_ENV` ou `LOG_LEVEL` com valor inválido impede a aplicação de subir, com erro claro.
+- [x] CA6: `.env` real não é versionado e `.env.example` não contém segredos.
 
 ## Escopo
 - `pyproject.toml` e `uv.lock`, com Python 3.12 fixado, gerenciador uv.
