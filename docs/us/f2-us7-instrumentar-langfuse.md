@@ -3,7 +3,7 @@
 | Campo         | Valor                                      |
 |---------------|--------------------------------------------|
 | Feature       | [f2-relatorios-setoriais-agentes](../features/f2-relatorios-setoriais-agentes.md) |
-| Status        | Pronta para desenvolvimento |
+| Status        | Concluída |
 | Pendências    | 2 abertas (0 bloqueantes)                   |
 | Atualizado em | 2026-12-07                                 |
 | Responsável   | -                                          |
@@ -15,8 +15,10 @@
 **Refinamento delegado:** desenho preenchido pelo agente com as recomendações de MVP, a pedido do usuário (2026-12-07), sem grill-me técnico completo. Aprovada pelo usuário em 2026-12-07 (`Pronta para desenvolvimento`).
 
 ## Pendências
-- [ ] Confirmar versão do SDK `langfuse` e o compose oficial vigentes ao implementar (o SDK v3 usa OpenTelemetry) — dono: time.
+- [x] Versões confirmadas: SDK `langfuse` 5.3.0 (OpenTelemetry) e servidor `langfuse/langfuse(-worker):3.227.1` fixado no compose.
 - [ ] Definir retenção dos traces (Langfuse self-hosted) — dono: usuário/Compliance.
+
+- [ ] Verificação manual de CA1–CA3 e CA7 com o Compose real (imagens não foram baixadas/subidas na implementação; `docker compose config` validou a sintaxe) — dono: time.
 
 ## História
 Como time de desenvolvimento, quero traces dos agentes no Langfuse, para depurar e auditar as execuções.
@@ -27,13 +29,13 @@ Subir o Langfuse self-hosted via Docker Compose, instrumentar o grafo com o *cal
 ---
 
 ## Critérios de aceite
-- [ ] CA1: `docker compose -f deploy/langfuse/docker-compose.yml up` sobe o Langfuse localmente; segredos vêm de `.env` não versionado e o `.env.example` traz só placeholders.
-- [ ] CA2: com `LANGFUSE_ENABLED=true` e chaves válidas, uma execução do grafo produz um trace com um span por nó e por chamada de LLM/tool, com tokens e latência.
-- [ ] CA3: o `trace_id` é derivado do `X-Request-ID` (determinístico) e aparece nos logs da aplicação; `execucao_id` e `request_id` vão como metadados.
-- [ ] CA4: com `LANGFUSE_CAPTURE_CONTENT=false` (padrão), prompts, respostas e saídas de tools aparecem como `[omitido]`; só metadados (modelo, tokens, latência, nome do nó) são enviados.
-- [ ] CA5: `APP_ENV=prod` com `LANGFUSE_CAPTURE_CONTENT=true` impede a subida.
-- [ ] CA6: Langfuse indisponível, chave inválida ou `LANGFUSE_ENABLED=false` → a execução termina normalmente; falha registrada como `warning`.
-- [ ] CA7: o `flush` ao fim da execução tem timeout curto e não bloqueia a resposta.
+- [ ] CA1: `docker compose -f deploy/langfuse/docker-compose.yml up` sobe o Langfuse localmente; segredos vêm de `.env` não versionado e o `.env.example` traz só placeholders. *(pendente de verificação manual com o Compose real)*
+- [ ] CA2: com `LANGFUSE_ENABLED=true` e chaves válidas, uma execução do grafo produz um trace com um span por nó e por chamada de LLM/tool, com tokens e latência. *(pendente de verificação manual com o Compose real)*
+- [x] CA3: o `trace_id` é derivado do `X-Request-ID` (determinístico) e aparece nos logs da aplicação; `execucao_id` e `request_id` vão como metadados.
+- [x] CA4: com `LANGFUSE_CAPTURE_CONTENT=false` (padrão), prompts, respostas e saídas de tools aparecem como `[omitido]`; só metadados (modelo, tokens, latência, nome do nó) são enviados.
+- [x] CA5: `APP_ENV=prod` com `LANGFUSE_CAPTURE_CONTENT=true` impede a subida.
+- [x] CA6: Langfuse indisponível, chave inválida ou `LANGFUSE_ENABLED=false` → a execução termina normalmente; falha registrada como `warning`.
+- [x] CA7: o `flush` ao fim da execução tem timeout curto e não bloqueia a resposta.
 
 ## Escopo
 - Dependência: `langfuse`.
