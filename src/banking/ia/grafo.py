@@ -130,12 +130,14 @@ def executar_fluxo(
     orcamento: Orcamento,
     callbacks: list[Any] | None,
     deps: Dependencias,
+    metadata: dict[str, str] | None = None,
 ) -> ResultadoFluxo:
     """Síncrona. `LimiteExcedido` (qualquer teto ou recursion limit) encerra a execução."""
     grafo = construir_grafo(deps, orcamento)
     config: dict[str, Any] = {
         "recursion_limit": get_settings().limite_passos_grafo,
         "callbacks": callbacks or [],
+        "metadata": metadata or {},
     }
     try:
         final: FluxoState = grafo.invoke({"tema": tema, "avisos": []}, config)

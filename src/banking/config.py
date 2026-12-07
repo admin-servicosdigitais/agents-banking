@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
@@ -26,6 +26,20 @@ class Settings(BaseSettings):
     limite_tokens_execucao: int = Field(50_000, gt=0)
     limite_buscas_web: int = Field(5, gt=0)
     limite_passos_grafo: int = Field(20, gt=0)
+
+    # Observabilidade (f2-us7): desligada por padrão; conteúdo (prompts/respostas) nunca em prod.
+    langfuse_enabled: bool = False
+    langfuse_host: str = "http://localhost:3000"
+    langfuse_public_key: str | None = None
+    langfuse_secret_key: SecretStr | None = None
+    langfuse_capture_content: bool = False
+    langfuse_flush_timeout_s: float = Field(3, gt=0)
+
+    @model_validator(mode="after")
+    def _sem_conteudo_em_prod(self) -> "Settings":
+        if self.app_env == "prod" and self.langfuse_capture_content:
+            raise ValueError("LANGFUSE_CAPTURE_CONTENT=true é proibido com APP_ENV=prod")
+        return self
 
     @field_validator("database_url")
     @classmethod
