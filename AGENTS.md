@@ -36,11 +36,30 @@ Se uma demanda conflitar com esses itens, **pare e pergunte** ao usuário.
 
 ```
 docs/
+├── dominios/   # arquitetura de domínios (DDD/capacidades de negócio): fonte da verdade de fronteiras, vocabulário e regras transversais
 ├── features/   # uma funcionalidade por arquivo: f1-criar-conta.md, f2-transferir-valores.md, ...
 └── us/         # uma User Story por arquivo, vinculada a uma feature
 ```
 
-Templates: `docs/features/_template.md` e `docs/us/_template.md`.
+Templates: `docs/dominios/_template.md`, `docs/features/_template.md` e `docs/us/_template.md`.
+
+### 2.1 Domínios (`docs/dominios/`)
+Estruturados conforme DDD estratégico e arquitetura corporativa (capacidades de negócio, *bounded contexts*). Ponto de entrada: [`docs/dominios/README.md`](docs/dominios/README.md) (mapa de domínios e de contextos).
+
+| Arquivo | Conteúdo |
+|---|---|
+| `README.md` | Princípios, mapa de domínios (core/suporte/genérico) e relações entre contextos |
+| `<dominio>.md` | Um domínio: propósito, responsabilidades, agregados, regras, contratos, LGPD, normas, decisões |
+| `glossario.md` | Linguagem ubíqua (termos do SFN e do projeto) |
+| `principios-bancarios.md` | Princípios de engenharia bancária |
+| `regulatorio-brasil.md` | Normas e princípios regulatórios do sistema financeiro brasileiro |
+
+Regras:
+- Toda feature e US **deve declarar os domínios que toca** e linkar seus documentos.
+- Regras de negócio, vocabulário e contratos de um domínio vivem **no documento do domínio**; features/USs referenciam, não duplicam.
+- Nenhum domínio acessa dados de outro diretamente: integração por contrato (API/evento), referenciando por ID.
+- Mudou fronteira, termo, regra ou contrato de domínio → atualize o documento do domínio (e o `README.md`/mapa de contextos, se for o caso) **no mesmo trabalho**.
+- Citações normativas em `regulatorio-brasil.md` não são parecer jurídico: confirme com Compliance antes de uma US depender delas.
 
 ### Nomenclatura
 - **Features**: `docs/features/f<N>-<slug-em-kebab-case>.md`
@@ -49,6 +68,7 @@ Templates: `docs/features/_template.md` e `docs/us/_template.md`.
 - **User Stories**: `docs/us/f<N>-us<M>-<slug-em-kebab-case>.md`
   - `N` é a feature de origem; `M` é a sequência da US dentro dela (começa em 1).
   - Exemplo: `docs/us/f2-us1-validar-saldo-origem.md`.
+- **Domínios**: `docs/dominios/<slug-em-kebab-case>.md` (a pasta chama-se `dominios`, sem acento).
 - Slugs: minúsculos, sem acentos, sem espaços.
 
 ---
@@ -65,6 +85,7 @@ Nova demanda ──► grill-me (negócio) ──► Feature (docs/features) ─
 
 Sempre que surgir uma nova funcionalidade:
 
+0. **Consulte `docs/dominios/`**: identifique os domínios afetados, o glossário e as normas aplicáveis antes de perguntar ao usuário.
 1. **Execute o grill-me de negócio** (seção 4) até a demanda estar clara. **Não crie o documento antes disso.**
 2. Defina o próximo número `N` e crie `docs/features/f<N>-<slug>.md` a partir do template.
 3. No documento de feature, inclua a **segmentação das USs** que precisarão ser criadas (título e objetivo de cada uma, em ordem sugerida de entrega). Elas são apenas listadas; **ainda não são refinadas**.
@@ -75,7 +96,7 @@ Sempre que surgir uma nova funcionalidade:
 
 Quando o usuário pedir para refinar uma US (ou ela for a próxima da fila):
 
-1. Leia a feature de origem e as USs relacionadas.
+1. Leia a feature de origem, as USs relacionadas e os documentos dos domínios afetados (`docs/dominios/`).
 2. **Execute o grill-me técnico** (seção 4) para alinhar a demanda técnica e o que precisa ser desenvolvido.
 3. Atualize o documento da US: critérios de aceite, desenho técnico, escopo, fora de escopo, testes esperados.
 4. Mova o status para `Refinada` somente quando **não houver pendência bloqueante**.
@@ -83,7 +104,7 @@ Quando o usuário pedir para refinar uma US (ou ela for a próxima da fila):
 
 ### 3.3 Implementação
 - Siga estritamente o escopo da US. Escopo novo vira nova US (ou ajuste da feature), não "aproveitamento".
-- Ao concluir, atualize status e pendências da US e, se necessário, a feature.
+- Ao concluir, atualize status e pendências da US e, se necessário, a feature e os documentos de domínio afetados.
 
 ### 3.4 Commits e push (conclusão de US)
 O repositório é de aprendizado: preservar o histórico no remoto é parte do objetivo.
@@ -114,14 +135,14 @@ Cubra, no mínimo:
 - Critério de sucesso do MVP (como saberemos que funcionou?).
 - Fluxo principal e fluxos alternativos/erros relevantes.
 - Regras de negócio (limites, taxas, prazos, horários, estados possíveis).
-- Requisitos regulatórios, de compliance, antifraude e LGPD.
+- Requisitos regulatórios, de compliance, antifraude e LGPD (parta de `docs/dominios/regulatorio-brasil.md`).
 - O que está **fora do escopo** do MVP e pode ficar para depois.
 - Dependências de outras features ou de terceiros.
 - Como será dividida em USs pequenas e entregáveis.
 
 ### 4.2 Grill-me técnico (para refinamento de US)
 Cubra, no mínimo:
-- Componentes/módulos afetados e fronteiras entre eles.
+- Componentes/módulos afetados e fronteiras entre eles (confira o mapa em `docs/dominios/README.md`).
 - Modelo de dados (entidades, migrações, constraints, índices) e política de dinheiro/precisão.
 - Contratos: endpoints/eventos, payloads, códigos de erro, versionamento.
 - Transações, **idempotência**, concorrência e consistência.
