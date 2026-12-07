@@ -28,3 +28,14 @@ def test_invalid_value_fails(monkeypatch: pytest.MonkeyPatch, var: str) -> None:
     monkeypatch.setenv(var, "xyz")
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_database_url_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    assert Settings(_env_file=None).database_url == "sqlite:///./data/banking.db"
+
+
+def test_database_url_invalid_fails(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", "isso não é url")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
