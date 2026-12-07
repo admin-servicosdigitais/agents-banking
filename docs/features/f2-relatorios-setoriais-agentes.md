@@ -2,7 +2,7 @@
 
 | Campo         | Valor      |
 |---------------|------------|
-| Status        | Rascunho   |
+| Status        | Em refinamento |
 | Atualizado em | 2026-12-07 |
 
 ## Contexto e problema
@@ -70,14 +70,14 @@ Dado um tema, o pipeline gera, em menos de 2 minutos e dentro do teto de custo, 
 
 | # | US | Objetivo | Status |
 |---|----|----------|--------|
-| 1 | [f2-us1-persistir-metricas-setoriais](../us/f2-us1-persistir-metricas-setoriais.md) | Persistência (escolha do banco), tabela de métricas setoriais e seed sintético. | Rascunho |
-| 2 | [f2-us2-cliente-llm-e-limites](../us/f2-us2-cliente-llm-e-limites.md) | Cliente LLM (Anthropic), configuração, retries e tetos de tokens/buscas/passos. | Rascunho |
-| 3 | [f2-us3-agente-analisador-e-tool-metricas](../us/f2-us3-agente-analisador-e-tool-metricas.md) | Tool de consulta às métricas e agente analisador que redige o relatório. | Rascunho |
-| 4 | [f2-us4-agente-rag-contexto](../us/f2-us4-agente-rag-contexto.md) | Corpus sintético/público e agente de contexto com BM25. | Rascunho |
-| 5 | [f2-us5-agente-pesquisador-noticias](../us/f2-us5-agente-pesquisador-noticias.md) | Agente pesquisador com web search, citações e defesa contra *prompt injection*. | Rascunho |
-| 6 | [f2-us6-coordenador-langgraph](../us/f2-us6-coordenador-langgraph.md) | Grafo LangGraph com coordenador e os três agentes, estado tipado e limites. | Rascunho |
-| 7 | [f2-us7-instrumentar-langfuse](../us/f2-us7-instrumentar-langfuse.md) | Langfuse self-hosted (Compose) e instrumentação do grafo, com flag de captura de conteúdo. | Rascunho |
-| 8 | [f2-us8-api-relatorios](../us/f2-us8-api-relatorios.md) | `POST/GET /relatorios`, idempotência, execução em segundo plano, feature flag e auditoria. | Rascunho |
+| 1 | [f2-us1-persistir-metricas-setoriais](../us/f2-us1-persistir-metricas-setoriais.md) | Persistência (escolha do banco), tabela de métricas setoriais e seed sintético. | Refinada |
+| 2 | [f2-us2-cliente-llm-e-limites](../us/f2-us2-cliente-llm-e-limites.md) | Cliente LLM (Anthropic), configuração, retries e tetos de tokens/buscas/passos. | Refinada |
+| 3 | [f2-us3-agente-analisador-e-tool-metricas](../us/f2-us3-agente-analisador-e-tool-metricas.md) | Tool de consulta às métricas e agente analisador que redige o relatório. | Refinada |
+| 4 | [f2-us4-agente-rag-contexto](../us/f2-us4-agente-rag-contexto.md) | Corpus sintético/público e agente de contexto com BM25. | Refinada |
+| 5 | [f2-us5-agente-pesquisador-noticias](../us/f2-us5-agente-pesquisador-noticias.md) | Agente pesquisador com web search, citações e defesa contra *prompt injection*. | Refinada |
+| 6 | [f2-us6-coordenador-langgraph](../us/f2-us6-coordenador-langgraph.md) | Grafo LangGraph com coordenador e os três agentes, estado tipado e limites. | Refinada |
+| 7 | [f2-us7-instrumentar-langfuse](../us/f2-us7-instrumentar-langfuse.md) | Langfuse self-hosted (Compose) e instrumentação do grafo, com flag de captura de conteúdo. | Refinada |
+| 8 | [f2-us8-api-relatorios](../us/f2-us8-api-relatorios.md) | `POST/GET /relatorios`, idempotência, execução em segundo plano, feature flag e auditoria. | Refinada |
 
 ## Decisões registradas
 - **Usuário e escopo:** analista interno, tema livre sem entidade — menor fatia segura (sem LGPD de cliente).
