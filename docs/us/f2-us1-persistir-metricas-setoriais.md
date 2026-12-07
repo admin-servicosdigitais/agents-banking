@@ -3,7 +3,7 @@
 | Campo         | Valor                                      |
 |---------------|--------------------------------------------|
 | Feature       | [f2-relatorios-setoriais-agentes](../features/f2-relatorios-setoriais-agentes.md) |
-| Status        | Pronta para desenvolvimento |
+| Status        | Concluída |
 | Pendências    | 1 abertas (0 bloqueantes)                   |
 | Atualizado em | 2026-12-07                                 |
 | Responsável   | -                                          |
@@ -26,13 +26,13 @@ Adicionar o banco (SQLite via SQLAlchemy 2.x + Alembic), a tabela `metrica_setor
 ---
 
 ## Critérios de aceite
-- [ ] CA1: `uv run alembic upgrade head` cria a tabela `metrica_setorial` num banco vazio; `alembic downgrade base` a remove.
-- [ ] CA2: dado o banco migrado, quando se insere linha com `inadimplencia_bps` fora de 0–10000, `qtd_clientes` < 5, valor negativo ou `periodo` fora do formato `AAAA-MM`, então o banco rejeita (constraint `CHECK`).
-- [ ] CA3: dado (`setor`, `periodo`) já existente, quando se insere de novo, então o banco rejeita (`UNIQUE`).
-- [ ] CA4: `uv run python -m banking.seed` insere 72 linhas (6 setores × 12 meses de 2025); rodar de novo não duplica nem altera (idempotente) e o conteúdo é idêntico entre execuções (determinístico).
-- [ ] CA5: sem `DATABASE_URL`, vale `sqlite:///./data/banking.db`; URL inválida impede a subida com erro claro.
-- [ ] CA6: o seed nunca roda automaticamente na subida da aplicação.
-- [ ] CA7: nenhum campo usa ponto flutuante; dinheiro em centavos (inteiro) e taxa em pontos-base (inteiro).
+- [x] CA1: `uv run alembic upgrade head` cria a tabela `metrica_setorial` num banco vazio; `alembic downgrade base` a remove.
+- [x] CA2: dado o banco migrado, quando se insere linha com `inadimplencia_bps` fora de 0–10000, `qtd_clientes` < 5, valor negativo ou `periodo` fora do formato `AAAA-MM`, então o banco rejeita (constraint `CHECK`).
+- [x] CA3: dado (`setor`, `periodo`) já existente, quando se insere de novo, então o banco rejeita (`UNIQUE`).
+- [x] CA4: `uv run python -m banking.seed` insere 72 linhas (6 setores × 12 meses de 2025); rodar de novo não duplica nem altera (idempotente) e o conteúdo é idêntico entre execuções (determinístico).
+- [x] CA5: sem `DATABASE_URL`, vale `sqlite:///./data/banking.db`; URL inválida impede a subida com erro claro.
+- [x] CA6: o seed nunca roda automaticamente na subida da aplicação.
+- [x] CA7: nenhum campo usa ponto flutuante; dinheiro em centavos (inteiro) e taxa em pontos-base (inteiro).
 
 ## Escopo
 - Dependências: `sqlalchemy>=2`, `alembic`.
