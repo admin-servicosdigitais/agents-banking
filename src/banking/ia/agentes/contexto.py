@@ -35,10 +35,14 @@ def _consultas(llm: BaseChatModel, tema: str) -> list[str]:
     return consultas or [tema]  # fallback: o próprio tema
 
 
-def buscar_contexto(llm: BaseChatModel, indice: Indice, tema: str) -> list[Insumo]:
+def buscar_contexto(
+    llm: BaseChatModel, indice: Indice, tema: str, consultas: list[str] | None = None
+) -> list[Insumo]:
+    """`consultas` (do plano do coordenador) dispensa a chamada ao LLM para formulá-las."""
     vistos: set[tuple[str, str, str]] = set()
     insumos: list[Insumo] = []
-    for consulta in _consultas(llm, tema):
+    consultas = [c for c in (consultas or []) if c.strip()][:MAX_CONSULTAS]
+    for consulta in consultas or _consultas(llm, tema):
         for t in indice.recuperar(consulta, k=K_POR_CONSULTA):
             chave = (t.documento, t.secao, t.texto)
             if chave in vistos or len(insumos) >= MAX_TRECHOS:
