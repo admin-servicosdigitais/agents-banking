@@ -2,7 +2,7 @@
 
 | Campo         | Valor      |
 |---------------|------------|
-| Status        | Rascunho   |
+| Status        | Concluída  |
 | Atualizado em | 2026-12-07 |
 
 ## Contexto e problema
@@ -47,7 +47,7 @@ O repositório só tem documentação. Antes de construir funcionalidades bancá
 | # | US | Objetivo | Status |
 |---|----|----------|--------|
 | 1 | [f1-us1-criar-esqueleto-fastapi](../us/f1-us1-criar-esqueleto-fastapi.md) | Criar a estrutura do projeto FastAPI: pastas, dependências, lint e configuração de testes. | Concluída |
-| 2 | [f1-us2-expor-endpoint-hello](../us/f1-us2-expor-endpoint-hello.md) | Expor `GET /hello` com teste automatizado e log estruturado com correlação. | Refinada |
+| 2 | [f1-us2-expor-endpoint-hello](../us/f1-us2-expor-endpoint-hello.md) | Expor `GET /hello` com teste automatizado e log estruturado com correlação. | Concluída |
 
 ## Decisões registradas
 - **Stack: Python + FastAPI** — escolha do usuário (2026-12-07). Decisão difícil de reverter, vale para o projeto inteiro. Alternativas apresentadas: Java 21 + Spring Boot (recomendada pelo agente), TypeScript + NestJS.

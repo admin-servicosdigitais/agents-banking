@@ -3,7 +3,7 @@
 | Campo         | Valor                                           |
 |---------------|-------------------------------------------------|
 | Feature       | [f1-hello-world](../features/f1-hello-world.md) |
-| Status        | Refinada                                        |
+| Status        | Concluída                                       |
 | Pendências    | 0 abertas (0 bloqueantes)                       |
 | Atualizado em | 2026-12-07                                      |
 | Responsável   | -                                               |
@@ -22,14 +22,14 @@ Expor `GET /hello` respondendo `200` com `{"message": "hello world"}`, com teste
 ---
 
 ## Critérios de aceite
-- [ ] CA1: `GET /hello` retorna `200` e `{"message": "hello world"}`.
-- [ ] CA2: sem `X-Request-ID` na requisição, a resposta traz um `X-Request-ID` gerado (UUID).
-- [ ] CA3: com um `X-Request-ID` válido, a resposta devolve o mesmo valor.
-- [ ] CA4: com um `X-Request-ID` inválido (caracteres fora de alfanumérico/hífen ou mais de 64), o valor é descartado e um novo é gerado.
-- [ ] CA5: cada requisição gera uma linha de log JSON com `request_id`, `method`, `path`, `status`, `duration_ms` e `app_env`.
-- [ ] CA6: o log não contém corpo, cabeçalhos nem IP.
-- [ ] CA7: `POST /hello` → `405` e caminho inexistente → `404`; ambas as respostas também levam `X-Request-ID`.
-- [ ] CA8: `ruff`, `mypy` e `pytest` continuam passando.
+- [x] CA1: `GET /hello` retorna `200` e `{"message": "hello world"}`.
+- [x] CA2: sem `X-Request-ID` na requisição, a resposta traz um `X-Request-ID` gerado (UUID).
+- [x] CA3: com um `X-Request-ID` válido, a resposta devolve o mesmo valor.
+- [x] CA4: com um `X-Request-ID` inválido (caracteres fora de alfanumérico/hífen ou mais de 64), o valor é descartado e um novo é gerado.
+- [x] CA5: cada requisição gera uma linha de log JSON com `request_id`, `method`, `path`, `status`, `duration_ms` e `app_env`.
+- [x] CA6: o log não contém corpo, cabeçalhos nem IP.
+- [x] CA7: `POST /hello` → `405` e caminho inexistente → `404`; ambas as respostas também levam `X-Request-ID`.
+- [x] CA8: `ruff`, `mypy` e `pytest` continuam passando.
 
 ## Escopo
 - Endpoint `GET /hello` público, sem autenticação (`src/banking/hello.py`, registrado em `main.py`).
