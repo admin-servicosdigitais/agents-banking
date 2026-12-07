@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
@@ -16,6 +16,16 @@ class Settings(BaseSettings):
     app_port: int = 8000
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     database_url: str = "sqlite:///./data/banking.db"
+
+    # IA (f2-us2): chave opcional — sem ela a aplicação sobe com a feature desligada.
+    anthropic_api_key: SecretStr | None = None
+    llm_model_coordenador: str = Field("claude-sonnet-5-5", min_length=1)
+    llm_model_agente: str = Field("claude-haiku-5-5", min_length=1)
+    llm_timeout_s: float = Field(60, gt=0)
+    llm_max_retries: int = Field(2, ge=0, le=2)
+    limite_tokens_execucao: int = Field(50_000, gt=0)
+    limite_buscas_web: int = Field(5, gt=0)
+    limite_passos_grafo: int = Field(20, gt=0)
 
     @field_validator("database_url")
     @classmethod
