@@ -27,6 +27,9 @@ Reduzir risco regulatório e de fraude: **PLD/FT** (prevenção à lavagem de di
 ## Dados sensíveis e LGPD
 Tratamento com base em obrigação legal/regulatória (LGPD, art. 7º, II); retenção conforme norma; acesso restrito e auditado.
 
+## Uso de IA (nota)
+Relatórios gerados por IA ([inteligencia-setorial](inteligencia-setorial.md)) são apoio analítico em rascunho e **não** alimentam decisões de PLD/FT. Qualquer uso de IA em decisão sobre pessoas exige nova análise de Compliance e LGPD (art. 20, revisão de decisões automatizadas).
+
 ## Normas aplicáveis
 Lei 9.613/1998; Circular BCB 3.978/2020; Carta-Circular BCB 4.001/2020 (operações suspeitas); Res. CMN 4.893/2021 (segurança cibernética). Ver [regulatorio-brasil](regulatorio-brasil.md).
 

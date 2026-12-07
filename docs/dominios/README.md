@@ -22,6 +22,7 @@ Mapa de domínios do banco. Segue **DDD estratégico** (subdomínios e *bounded 
 | Pagamentos e Transferências | **Core** | Transferência interna, Pix e (futuro) TED/boleto | [pagamentos](pagamentos.md) |
 | Compliance, PLD/FT e Antifraude | Suporte | Prevenção à lavagem, sanções, limites e risco | [compliance-antifraude](compliance-antifraude.md) |
 | Identidade e Acesso | Genérico | Autenticação, autorização e sessões | [identidade-acesso](identidade-acesso.md) |
+| Inteligência Setorial | Suporte | Relatórios setoriais gerados por fluxo de agentes de IA (rascunho para revisão humana) | [inteligencia-setorial](inteligencia-setorial.md) |
 
 Transversais (não são domínios de negócio, valem para todos): auditoria, logs estruturados, correlação de requisições e observabilidade — ver `AGENTS.md` seção 1.
 
@@ -34,6 +35,7 @@ Clientes ──(cliente aprovado)──► Contas ──(abre conta)──► Le
 Pagamentos ──(consulta estado)─────┘                        │
 Pagamentos ──(registra lançamentos, idempotente)────────────┘
 Compliance/Antifraude ◄──(avalia antes de)── Pagamentos / Clientes
+Inteligência Setorial ──(LLM, web search, traces)──► serviços externos (isolado: sem dados de outros domínios no MVP)
 ```
 
 Padrões de relação: `Clientes → Contas` e `Pagamentos → Ledger` são **cliente/fornecedor** (o consumidor depende do contrato do fornecedor); `Compliance` é **conformista** às normas do BACEN/COAF; `Identidade` é **serviço genérico** (open host).

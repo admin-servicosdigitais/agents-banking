@@ -29,3 +29,10 @@ Termos usados em features, USs e código. Em caso de conflito, este documento pr
 | TED / DOC | Transferências interbancárias (TED é no mesmo dia; DOC foi descontinuado). |
 | ISPB | Identificador de Sistema de Pagamentos Brasileiro da instituição (8 dígitos). |
 | Centavo | Menor unidade monetária; valores trafegam como inteiros em centavos. |
+| Agente (IA) | Nó de um fluxo de IA com papel definido (coordenador, pesquisador, contexto, analisador). Ver [inteligencia-setorial](inteligencia-setorial.md). |
+| RAG | *Retrieval-Augmented Generation*: recuperar trechos de um corpus e fornecê-los ao LLM como contexto. |
+| Tool use | Capacidade do LLM de chamar funções (ferramentas) definidas pela aplicação. |
+| LangGraph | Biblioteca de orquestração de agentes como grafo com estado. |
+| Langfuse | Plataforma de observabilidade (traces) de aplicações com LLM; self-hosted no projeto. |
+| Métrica setorial | Dado agregado por setor e período, sem identificar pessoa. |
+| Ponto-base (bps) | 1/100 de ponto percentual; usado como inteiro para taxas. |
