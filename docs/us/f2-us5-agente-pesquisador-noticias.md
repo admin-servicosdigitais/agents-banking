@@ -3,7 +3,7 @@
 | Campo         | Valor                                      |
 |---------------|--------------------------------------------|
 | Feature       | [f2-relatorios-setoriais-agentes](../features/f2-relatorios-setoriais-agentes.md) |
-| Status        | Pronta para desenvolvimento |
+| Status        | Concluída |
 | Pendências    | 1 abertas (0 bloqueantes)                   |
 | Atualizado em | 2026-12-07                                 |
 | Responsável   | -                                          |
@@ -26,12 +26,12 @@ Implementar o agente que usa a ferramenta de web search da Anthropic, devolve no
 ---
 
 ## Critérios de aceite
-- [ ] CA1: dado um tema, o agente faz no máximo `LIMITE_BUSCAS_WEB` buscas e devolve de 0 a 8 `Noticia(titulo, url, resumo, id=N<k>)`.
-- [ ] CA2: só URLs `http(s)` vindas das citações da API entram; qualquer outra string no texto do modelo é descartada.
-- [ ] CA3: `resumo` truncado em 500 caracteres; título e resumo sem marcação executável (Markdown de link neutralizado).
-- [ ] CA4: o agente tem **apenas** a tool de web search (nenhuma outra) e instruções fixas; texto de página com comandos ("ignore…", "chame a tool…") não muda ferramentas nem saída.
-- [ ] CA5: busca sem resultado → lista vazia e o relatório diz que não há notícias; o agente nunca inventa fonte.
-- [ ] CA6: a consulta enviada ao provedor contém só o tema (já validado: 3–200 caracteres) e termos derivados dele.
+- [x] CA1: dado um tema, o agente faz no máximo `LIMITE_BUSCAS_WEB` buscas e devolve de 0 a 8 `Noticia(titulo, url, resumo, id=N<k>)`.
+- [x] CA2: só URLs `http(s)` vindas das citações da API entram; qualquer outra string no texto do modelo é descartada.
+- [x] CA3: `resumo` truncado em 500 caracteres; título e resumo sem marcação executável (Markdown de link neutralizado).
+- [x] CA4: o agente tem **apenas** a tool de web search (nenhuma outra) e instruções fixas; texto de página com comandos ("ignore…", "chame a tool…") não muda ferramentas nem saída.
+- [x] CA5: busca sem resultado → lista vazia e o relatório diz que não há notícias; o agente nunca inventa fonte.
+- [x] CA6: a consulta enviada ao provedor contém só o tema (já validado: 3–200 caracteres) e termos derivados dele.
 
 ## Escopo
 - `src/banking/ia/agentes/pesquisador.py` com a tool server-side de web search (`max_uses = LIMITE_BUSCAS_WEB`).
