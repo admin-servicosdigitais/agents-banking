@@ -8,3 +8,5 @@ __pycache__/
 dist/
 *.egg-info/
 data/
+
+deploy/langfuse/.env
