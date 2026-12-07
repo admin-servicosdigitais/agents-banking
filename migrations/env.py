@@ -1,6 +1,7 @@
 from alembic import context
 
 from banking.db import Base, make_engine
+from banking.relatorios import models as _relatorios_models  # noqa: F401
 from banking.setorial import models  # noqa: F401  (registra as tabelas no metadata)
 
 target_metadata = Base.metadata
