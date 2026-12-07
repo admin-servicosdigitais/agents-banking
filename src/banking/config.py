@@ -35,6 +35,10 @@ class Settings(BaseSettings):
     langfuse_capture_content: bool = False
     langfuse_flush_timeout_s: float = Field(3, gt=0)
 
+    # Relatórios (f2-us8): desligada por padrão.
+    relatorios_habilitado: bool = False
+    relatorios_max_concorrentes: int = Field(2, gt=0)
+
     @model_validator(mode="after")
     def _sem_conteudo_em_prod(self) -> "Settings":
         if self.app_env == "prod" and self.langfuse_capture_content:
